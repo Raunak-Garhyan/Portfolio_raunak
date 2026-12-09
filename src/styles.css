@@ -83,6 +83,7 @@ ul { list-style: none; }
 .brand-name { font-weight: 500; letter-spacing: -0.05em; font-size: 1.125rem; color: var(--green); }
 .brand-tag { font-size: 0.75rem; font-weight: 400; color: var(--green-soft); white-space: nowrap; }
 .nav-links { display: flex; gap: clamp(4px, 1vw, 16px); }
+.initial-nav { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; font-size: 0.875rem; }
 .nav-links :is(a, .nav-btn) { font-size: 0.875rem; font-weight: 400; padding: 9px 8px; color: var(--green); }
 
 /* ---------- home ---------- */

@@ -18,9 +18,9 @@ export const CONTOUR = {
   src: "/img/contour.jpg",
 };
 
-// Nav items, in the order Raunak asked for. Contact opens a mailto in a new tab; CV opens in a new tab.
 export const NAV = [
   { to: "/about", label: "About" },
-  { href: `mailto:${EMAIL}`, label: "Contact" },
+  { to: "/contact", label: "Contact" },
   { href: CV_URL, label: "CV" },
+  { to: "/terms", label: "Terms" },
 ];

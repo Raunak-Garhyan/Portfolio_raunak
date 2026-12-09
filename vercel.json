@@ -1,5 +1,6 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "cleanUrls": true,
+  "redirects": [{ "source": "/hci", "destination": "/about", "permanent": true }],
   "headers": [
     {
       "source": "/(work|img|logos)/(.*)",
