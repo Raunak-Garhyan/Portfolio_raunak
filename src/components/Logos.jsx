@@ -7,7 +7,7 @@ const LOGOS = [
   { src: "/logos/cca.png", name: "California College of the Arts" },
 ];
 
-// "Work Exhibited, Showcased and Awarded" logos (bottom of About).
+// "Work Exhibited, Showcased and Awarded" logos on About.
 // Static row: as many logos as fit on a line, the rest wrap underneath. No boxes around them.
 export default function Logos() {
   return (

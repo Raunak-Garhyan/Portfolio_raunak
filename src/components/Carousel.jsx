@@ -72,7 +72,7 @@ export default function Carousel({ children, perView = 1, label = "carousel", da
         <div className="carousel-controls">
           <div className="dots">
             {Array.from({ length: max + 1 }).map((_, i) => (
-              <button key={i} className={i === index ? "on" : ""} onClick={() => setIndex(i)} aria-label={`Go to slide ${i + 1}`} />
+              <button key={i} className={i === index ? "on" : ""} onClick={() => setIndex(i)} aria-label={`Go to slide ${i + 1}`} aria-current={i === index ? "true" : undefined} />
             ))}
           </div>
         </div>

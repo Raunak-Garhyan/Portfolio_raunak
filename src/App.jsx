@@ -1,10 +1,8 @@
-import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect } from "react";
+import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
-import Footer from "./components/Footer.jsx";
 import DesignProjects from "./pages/DesignProjects.jsx";
 import About from "./pages/About.jsx";
-import Hci from "./pages/Hci.jsx";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -13,8 +11,7 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  // Only the Design page gets the color-changing background; the rest stays black and white.
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle("on-reel", pathname === "/");
   }, [pathname]);
   return (
@@ -24,11 +21,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<DesignProjects />} />
           <Route path="/about" element={<About />} />
-          <Route path="/hci" element={<Hci />} />
+          <Route path="/hci" element={<Navigate to="/about" replace />} />
           <Route path="*" element={<DesignProjects />} />
         </Routes>
       </main>
-      <Footer />
     </>
   );
 }

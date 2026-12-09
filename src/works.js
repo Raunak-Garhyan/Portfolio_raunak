@@ -1,8 +1,8 @@
-// Design Projects reel: slides 3 to 20 from the brief, in order.
-// `set` marks a multi-page project: hovering shows the "explore" cursor and clicking opens a bento grid.
-// `color` is the average color of each hero image, worked out ahead of time so the Design page
-// background is right from the very first moment (no waiting for the image to download).
-// Every image has a quick preview (/work/thumb) that shows instantly and the original at its full
+import { CONTOUR, LITGRADES } from "./pages.js";
+
+// `set` opens a project gallery. `href` opens the project's website.
+// `color` is the hero image's average color, used for the Explore cursor and project gallery.
+// Each gallery image has a quick preview (/work/thumb) and the original at its full
 // Drive resolution (/work/full), which replaces the preview as soon as it has loaded. Nothing is cropped.
 // Titles come from the brief; descriptions and subtitles from the text on Raunak's own slides.
 // Slides 8, 9, 19 and 20 have no name anywhere in the brief or on the images, so they are left
@@ -56,6 +56,8 @@ export const WORKS = [
       { src: t("telescope-deck.jpg"), full: full("telescope-deck.jpg") },
     ],
   },
+  LITGRADES,
+  CONTOUR,
   {
     id: "terrium", color: [132, 125, 108], slide: 15, title: "Terrium", kind: "Renders & Sketches", src: t("terrium-hero.jpg"), full: full("terrium-hero.jpg"),
     set: [

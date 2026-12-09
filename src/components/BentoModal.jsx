@@ -1,13 +1,32 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import HiResImg from "./HiResImg.jsx";
 
 // Full screen grid of every image in a multi-page project, with a Go Back button.
 // Images keep their original shape and full resolution: nothing is cropped.
 export default function BentoModal({ work, bg, onClose }) {
+  const modalRef = useRef(null);
   const backRef = useRef(null);
+
+  const requestClose = useCallback(() => {
+    const modal = modalRef.current;
+    if (!modal || modal.hasAttribute("data-closing")) return;
+    modal.dataset.closing = "";
+
+    const entrance = modal.getAnimations?.().find(({ animationName }) => animationName === "modalIn");
+    if (!entrance || !entrance.currentTime) {
+      onClose();
+      return;
+    }
+
+    // Reversing the entrance also works if the gallery is closed mid-animation.
+    entrance.reverse();
+    const finish = () => { if (modal.isConnected) onClose(); };
+    entrance.finished.then(finish, finish);
+  }, [onClose]);
+
   useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
+    const onKey = (e) => e.key === "Escape" && requestClose();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     backRef.current?.focus();
@@ -15,14 +34,14 @@ export default function BentoModal({ work, bg, onClose }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [onClose]);
+  }, [requestClose]);
 
   // Rendered into <body> so no animated parent can trap it under the navbar.
   return createPortal(
-    <div className="bento-modal" role="dialog" aria-modal="true" aria-label={work.title} style={{ "--modal-bg": bg }}>
+    <div ref={modalRef} className="bento-modal" data-liquid role="dialog" aria-modal="true" aria-label={work.title} style={{ "--modal-bg": bg }}>
       <div className="bento-head">
-        <button ref={backRef} className="go-back" onClick={onClose}>
-          <span aria-hidden="true">←</span> Go Back
+        <button ref={backRef} type="button" className="go-back trigger is-pill" onClick={requestClose}>
+          <span aria-hidden="true">←</span> <span>Go Back</span>
         </button>
         <div className="bento-title">
           {work.kind && <span className="eyebrow light">{work.kind}</span>}

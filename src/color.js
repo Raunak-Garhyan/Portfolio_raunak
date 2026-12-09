@@ -32,4 +32,11 @@ export function averageColor(src) {
 
 export const rgb = ([r, g, b]) => `rgb(${r}, ${g}, ${b})`;
 export const invert = ([r, g, b]) => [255 - r, 255 - g, 255 - b];
-export const isLight = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b > 150;
+export function isLight(color) {
+  const [r, g, b] = color.map((channel) => {
+    const srgb = channel / 255;
+    return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+  });
+  // At this luminance, #111 starts to have more contrast than white.
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.192;
+}

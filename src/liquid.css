@@ -1,0 +1,485 @@
+/* Details Liquid UI 2.0, with the widget layout scoped to mounted controls. */
+[data-liquid] {
+  color-scheme: light dark;
+  --liquid-text: light-dark(#0f0f0f, #f5f5f4);
+  --liquid-muted: light-dark(#6b6866, #a6a09b);
+  --liquid-fill: light-dark(#f3f2f1, #201e1d);
+  --liquid-stroke: color-mix(in srgb, var(--liquid-text) 7%, transparent);
+  --hover-fill: light-dark(#eae8e6, #2e2b29);
+  --item-color: var(--liquid-text);
+  --item-muted: var(--liquid-muted);
+  --danger: light-dark(#d74033, #ff6467);
+  --liquid-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --item-height: 42px;
+  --panel-min: 188px;
+  --pop-y: 14px;
+}[data-liquid-widget] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;
+}
+@media (max-width: 640px) {
+  [data-liquid] {
+    --item-height: 40px;
+  }
+}
+[data-liquid][data-placement=bottom] {
+  --pop-y: -14px;
+}
+[data-liquid].is-open, [data-liquid].is-closing {
+  z-index: 1;
+}
+[data-liquid], [data-liquid] *, [data-liquid] *::before, [data-liquid] *::after {
+  box-sizing: border-box;
+}
+[data-liquid] button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[data-liquid] .blob {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+[data-liquid] .blob path {
+  fill: var(--liquid-fill);
+  stroke: var(--liquid-stroke);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+[data-liquid] .icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-liquid] .trigger {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 999px;
+  corner-shape: superellipse(1.2);
+  background: var(--liquid-fill);
+  color: var(--liquid-text);
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.3s var(--liquid-ease), color 0.2s ease;
+}
+[data-liquid] .trigger:focus-visible {
+  outline: 2px solid light-dark(#e06500, #f25500);
+  outline-offset: 6px;
+}
+[data-liquid] .trigger:active {
+  transform: scale(0.96);
+}
+[data-liquid] .trigger {
+  /* Keep inactive trigger glyphs muted. */
+}
+[data-liquid] .trigger.is-icon .dots, [data-liquid] .trigger.is-pill > *, [data-liquid] .trigger.is-round > .icon, [data-liquid] .trigger.is-avatar .initials {
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+[data-liquid] .trigger.is-icon:hover .dots, [data-liquid] .trigger.is-icon:focus-visible .dots, [data-liquid] .trigger.is-pill:hover > *, [data-liquid] .trigger.is-pill:focus-visible > *, [data-liquid] .trigger.is-avatar:hover .initials, [data-liquid] .trigger.is-avatar:focus-visible .initials, [data-liquid] .trigger.is-round:hover > .icon, [data-liquid] .trigger.is-round:focus-visible > .icon, [data-liquid] .trigger.is-round[aria-pressed=true] > .icon {
+  opacity: 1;
+}
+[data-liquid] .trigger.is-icon {
+  width: 52px;
+  height: 52px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+[data-liquid] .trigger.is-icon .dots {
+  display: flex;
+  gap: 4px;
+}
+[data-liquid] .trigger.is-icon .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+[data-liquid] .trigger.is-pill {
+  padding-inline: 28px;
+}
+[data-liquid] .trigger.is-round {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+[data-liquid] .trigger.is-round[aria-pressed=true] .icon {
+  fill: currentColor;
+}
+[data-liquid] .trigger.is-field {
+  justify-content: flex-start;
+  width: 200px;
+  padding: 0 14px 0 16px;
+}
+[data-liquid] .trigger.is-field > .icon {
+  color: var(--liquid-muted);
+}
+[data-liquid] .trigger.is-field .field-label {
+  color: var(--liquid-muted);
+}
+[data-liquid] .trigger.is-field .field-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-liquid] .trigger.is-field .chevron {
+  flex: none;
+  color: var(--liquid-muted);
+  transition: rotate 0.3s var(--liquid-ease);
+}
+[data-liquid].is-open .trigger.is-icon .dots, [data-liquid].is-open .trigger.is-pill > *, [data-liquid].is-open .trigger.is-round > .icon, [data-liquid].is-open .trigger.is-avatar .initials {
+  opacity: 1;
+}
+[data-liquid].is-open .trigger .chevron {
+  rotate: 180deg;
+}
+[data-liquid] .panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  width: max-content;
+  min-width: max(var(--panel-min), var(--trigger-match, 0px));
+  max-width: min(320px, 100vw - 40px);
+  padding: 4px;
+  border-radius: 20px;
+  corner-shape: superellipse(1.2);
+  font-size: 15px;
+  pointer-events: none;
+  isolation: isolate;
+}
+[data-liquid] .panel[hidden] {
+  display: none;
+}
+[data-liquid] .panel.is-measuring {
+  visibility: hidden;
+}
+[data-liquid] .panel {
+  /* Hover highlight that slides between items. */
+}
+[data-liquid] .panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--hover-w, 0px);
+  height: var(--hover-h, 0px);
+  border-radius: var(--hover-r, 17px);
+  corner-shape: superellipse(1.2);
+  background: var(--hover-fill);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--hover-x, 0px), var(--hover-y, 0px), 0);
+  transition: transform 0.32s var(--liquid-ease), width 0.32s var(--liquid-ease), height 0.32s var(--liquid-ease), opacity 0.16s ease;
+}
+[data-liquid] .panel.is-hover-instant::before {
+  transition: none;
+}
+[data-liquid] .panel.is-hover-visible::before {
+  opacity: 1;
+}
+[data-liquid] .panel > * {
+  position: relative;
+  z-index: 1;
+}
+[data-liquid].is-open .panel {
+  pointer-events: auto;
+}
+[data-liquid][data-content=in] .panel > * {
+  animation: liquid-pop-motion 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both, liquid-pop-visual 0.22s var(--liquid-ease) both;
+  animation-delay: var(--in-delay, 0ms);
+}
+@media (hover: none), (pointer: coarse) {
+  [data-liquid][data-content=in] .panel > * {
+    animation-name: liquid-pop-motion, liquid-pop-opacity;
+  }
+}
+[data-liquid][data-content=out] .panel > * {
+  animation: liquid-pop-out 0.22s ease both;
+  animation-delay: var(--out-delay, 0ms);
+}
+@media (hover: none), (pointer: coarse) {
+  [data-liquid][data-content=out] .panel > * {
+    animation-name: liquid-pop-out-mobile;
+  }
+}
+[data-liquid] .item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--item-height);
+  padding: 0 10px;
+  border-radius: 17px;
+  corner-shape: superellipse(1.2);
+  color: var(--item-color);
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+[data-liquid] .item[hidden] {
+  display: none;
+}
+[data-liquid] .item:focus-visible {
+  background: var(--hover-fill);
+  outline: 2px solid color-mix(in srgb, var(--liquid-text) 28%, transparent);
+  outline-offset: -2px;
+}
+[data-liquid] .item:active {
+  transform: scale(0.985);
+}
+[data-liquid] .item .icon {
+  color: var(--item-muted);
+}
+[data-liquid] .item.is-danger, [data-liquid] .item.is-danger .icon {
+  color: var(--danger);
+}
+[data-liquid] .item.option {
+  grid-template-columns: minmax(0, 1fr) 18px;
+}
+[data-liquid] .item.option .check {
+  width: 16px;
+  height: 16px;
+  color: var(--item-color);
+  stroke-width: 2.2;
+  opacity: 0;
+}
+[data-liquid] .item.option[aria-selected=true] .check {
+  opacity: 1;
+}
+[data-liquid] .divider {
+  display: block;
+  height: 1px;
+  margin: 4px 8px;
+  background: light-dark(#e6e6e6, #292624);
+}
+[data-liquid] .tip {
+  --panel-min: 0px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  color: var(--liquid-text);
+  font-size: 14px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+[data-liquid] .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-liquid] .swatch-dot {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+[data-liquid] .trigger.is-avatar {
+  width: 56px;
+  height: 56px;
+}
+[data-liquid] .trigger.is-avatar .initials {
+  font-size: 17px;
+}
+[data-liquid] .trigger.is-language {
+  width: 172px;
+}
+[data-liquid] .trigger.is-color {
+  width: 168px;
+}
+[data-liquid] .trigger.is-color .swatch-dot {
+  width: 16px;
+  height: 16px;
+}
+[data-liquid] .trigger.is-reaction .picked {
+  display: none;
+  font-size: 22px;
+  line-height: 1;
+}
+[data-liquid] .trigger.is-reaction[data-picked] > .icon {
+  display: none;
+}
+[data-liquid] .trigger.is-reaction[data-picked] .picked {
+  display: block;
+}
+[data-liquid] .panel .title {
+  font-size: 15px;
+  line-height: 1.2;
+}
+[data-liquid] .panel .meta {
+  color: var(--liquid-muted);
+  font-size: 13px;
+  line-height: 1.2;
+}
+[data-liquid] .account {
+  --panel-min: 230px;
+}
+[data-liquid] .account .who {
+  display: grid;
+  gap: 5px;
+  padding: 10px 10px 8px;
+}
+[data-liquid] .reactions {
+  --panel-min: 0px;
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+}
+[data-liquid] .reactions .reaction {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 22px;
+  line-height: 1;
+}
+[data-liquid] .reactions .reaction span {
+  transition: scale 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-liquid] .reactions .reaction:hover span, [data-liquid] .reactions .reaction:focus-visible span {
+  scale: 1.18;
+}
+[data-liquid] .reactions .reaction:focus-visible {
+  background: var(--hover-fill);
+  outline: 2px solid color-mix(in srgb, var(--liquid-text) 28%, transparent);
+  outline-offset: -2px;
+}
+[data-liquid] .swatches {
+  --panel-min: 0px;
+  grid-template-columns: repeat(5, 40px);
+  gap: 2px;
+  padding: 6px;
+  border-radius: 22px;
+}
+[data-liquid] .swatches .swatch {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 999px;
+}
+[data-liquid] .swatches .swatch .swatch-dot {
+  transition: scale 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-liquid] .swatches .swatch:hover .swatch-dot {
+  scale: 1.08;
+}
+[data-liquid] .swatches .swatch[aria-selected=true] .swatch-dot {
+  outline: 2px solid var(--liquid-text);
+  outline-offset: 2px;
+}
+[data-liquid] .swatches .swatch:focus-visible {
+  background: var(--hover-fill);
+  outline: 2px solid color-mix(in srgb, var(--liquid-text) 28%, transparent);
+  outline-offset: -2px;
+}
+
+@keyframes liquid-pop-motion {
+  from {
+    translate: 0 var(--pop-y);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes liquid-pop-visual {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes liquid-pop-opacity {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes liquid-pop-out {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    translate: 0 var(--pop-y);
+  }
+}
+@keyframes liquid-pop-out-mobile {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 var(--pop-y);
+  }
+}
+
+/* Layout adapters for the portfolio's existing navigation and secondary controls. */
+:is(.band-green, .bento-modal, .carousel.dark) { color-scheme: dark; }
+
+.mobile-navigation[data-liquid-widget] { display: none; }
+@media (max-width: 760px) {
+  .mobile-navigation[data-liquid-widget] { display: inline-grid; }
+}
+
+[data-liquid] .nav-links .trigger { padding-inline: 10px; background: none; color: inherit; }
+[data-liquid] .nav-links .trigger:is(:hover, [aria-current="page"]) { text-decoration: underline; text-underline-offset: .25em; }
+
+[data-liquid] :is(.brand-name, .logo[href], .bento-item a, .carousel-side, .dots button):focus-visible {
+  outline: 2px solid light-dark(#e06500, #f25500);
+  outline-offset: 6px;
+}
+
+[data-liquid] .logo[href]:hover { background-color: var(--hover-fill); }
+
+[data-liquid] .dots button { width: 32px; height: 44px; border-radius: 999px; }
+[data-liquid] .dots button.on { width: 44px; }
+[data-liquid] .dots button::before {
+  inset-inline: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--liquid-text) 28%, transparent);
+}
+[data-liquid] .dots button.on::before { background: var(--liquid-text); }
